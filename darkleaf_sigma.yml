@@ -1,0 +1,23 @@
+title: SSH Password Spray Detection
+id: 8d0c4f51-7c21-4b32-9a10-000000000001
+status: experimental
+description: Detect repeated SSH password failures.
+logsource:
+  product: linux
+  service: sshd
+
+detection:
+  selection:
+    message|contains: 'Failed password'
+  condition: selection
+
+fields:
+  - timestamp
+  - source_ip
+  - username
+
+falsepositives:
+  - Incorrect passwords
+  - Misconfigured automation
+
+level: medium
